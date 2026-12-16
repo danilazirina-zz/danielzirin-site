@@ -199,6 +199,29 @@ dialog .x{position:absolute;top:-6px;inset-inline-end:-52px;width:44px;height:44
 .sun::after{content:"";position:absolute;left:50%;top:50%;width:1px;height:70px;transform:translate(-50%,-50%);
   background:linear-gradient(transparent,rgba(200,220,255,.5),transparent)}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+/* the name, huge and faint, standing behind the planet: the planet and the rings pass in front of it */
+.ghost{position:fixed;left:0;right:0;top:0;text-align:center;pointer-events:none;white-space:nowrap;
+  font:400 clamp(54px,11.5vw,210px)/1 "Stardom",serif;letter-spacing:.04em;
+  background:linear-gradient(180deg,rgba(236,240,255,.34) 0%,rgba(170,190,255,.2) 55%,rgba(120,110,220,.06) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:opacity .6s;will-change:transform}
+body.focus .ghost,body.shot .ghost{opacity:0}
+.ghost span{display:inline-block;background:inherit;-webkit-background-clip:text;background-clip:text}
+@media (max-aspect-ratio:1/1){.ghost{font-size:19vw;letter-spacing:.06em;mix-blend-mode:screen;opacity:.75;filter:blur(1.4px)}.ghost span{display:block}.ghost span+span{margin-top:var(--gap,40vw)}}
+/* frames react to the pointer: a small lift, a light sweep, and the current film previews itself */
+.tile>b{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s;overflow:hidden}
+.tile>b::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,rgba(190,210,255,.12) 54%,transparent 70%);
+  background-size:260% 100%;background-position:120% 0}
+.tile>b>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.tile>b>video.on{opacity:1}
+@media (hover:hover){
+  .tile.vid:not(.far):hover>b{transform:scale(1.06);filter:brightness(1.18) saturate(1.1)}
+  .tile.vid:not(.far):hover>b::after{opacity:1;animation:glint .9s ease-out both}
+  .ring.on .tile.vid:not(.far):hover{opacity:.9}
+  .ring.on .tile.cur:hover{opacity:1}
+}
+@keyframes glint{from{background-position:120% 0}to{background-position:-20% 0}}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;mix-blend-mode:screen;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .85 0 0 0 0 1 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -379,6 +402,8 @@ dialog.about[open]{animation:board .9s cubic-bezier(.16,1,.3,1)}
   </div>
 </header>
 
+<div class="ghost" id="ghost" aria-hidden="true"><span>DANIEL</span> <span>TSIRIN</span></div>
+
 <main class="space" id="space" aria-label="Daniel's work, arranged as rings around a planet">
   <div class="stage" id="stage">
     <div class="pwrap" id="pwrap"><div class="planet" id="planet" style="background-image:url(assets/posters/core-trailer.jpg)">
@@ -474,6 +499,7 @@ const RINGS = [
 
 /* each film sits on its ring exactly once; the rest of the strip is empty film */
 RINGS.forEach(r => { r.count = r.items.length;
+if(innerWidth < 760) RINGS.forEach((r, k) => r.R = [470, 450, 430, 410][k]);   // phones: rings almost the same size
   r.items.forEach((it,n) => { it.n = n; if(it.frames) it.poster = it.frames[0]; }); });
 
 /* ---------- rock and ice sprites, painted once (lit from the upper right, where the sun is) ---------- */
@@ -681,13 +707,13 @@ RINGS.forEach((r, k) => {
 let W, H, portrait, S = 1, focus = null, hotRing = null, fz = {sf:1, mag:1};
 function layout(){
   W = innerWidth; H = innerHeight; portrait = W < 760;
-  const rot = portrait ? 90 : 0;
+  const rot = 0;
   let mx = 0, my = 0;
   RINGS.forEach(r => { const a = (r.a+rot)*Math.PI/180;
     mx = Math.max(mx, r.R*Math.abs(Math.cos(a)) + r.R*.375*Math.abs(Math.sin(a)));
     my = Math.max(my, r.R*Math.abs(Math.sin(a)) + r.R*.375*Math.abs(Math.cos(a))); });
   mx += TH*.6; my += TH*.6;
-  const padX = portrait ? 6 : 330, padT = portrait ? 96 : 84, padB = portrait ? 120 : 70;
+  const padX = portrait ? -34 : 330, padT = portrait ? 96 : 84, padB = portrait ? 120 : 70;
   S = Math.min((W/2 - padX)/mx, ((H - padT - padB)/2)/my, 1.5);
   const cy = (padT - padB)/2;
 
@@ -722,7 +748,10 @@ function layout(){
   } else {
     stage.style.transform = `translate3d(0,${cy}px,0) scale3d(${S},${S},${S})`;
   }
+  if(portrait) ghost.style.setProperty('--gap', (my*S*1.45) + 'px');
+  ghostY = H/2 + cy - (portrait ? 0 : 190*S*.6) - ghost.offsetHeight/2;
 }
+const ghost = $('#ghost'); let ghostY = 0;
 addEventListener('resize', layout);
 
 /* ---------- states ---------- */
@@ -734,7 +763,7 @@ function hot(r){
   RINGS.forEach(x => { x.tilt.classList.toggle('hot', x === r); x.lb.classList.toggle('hot', x === r); });
 }
 const mod = (n, m) => ((n % m) + m) % m;
-function snapTo(r, i){ let t = -i*r.step; t += 360*Math.round((r.A - t)/360); r.target = t; }
+function snapTo(r, i){ stopPreview(); let t = -i*r.step; t += 360*Math.round((r.A - t)/360); r.target = t; }
 function slotNear(r, ti){ let best = r.slots[0], bd = 1e9;
   for(const s of r.slots){ const d = Math.abs(mod(s - ti + r.N/2, r.N) - r.N/2); if(d < bd){ bd = d; best = s; } } return best; }
 function nearest(r){ return slotNear(r, mod(Math.round(-(r.target ?? r.A)/r.step), r.N)); }
@@ -749,7 +778,7 @@ function enter(r, i){
 }
 function leave(){
   if(!focus) return;
-  stopAudio(); focus.tiles.forEach(t => t.classList.remove('cur'));
+  stopAudio(); stopPreview(); focus.tiles.forEach(t => t.classList.remove('cur'));
   focus.target = null; focus = null;
   document.body.classList.remove('focus'); stage.classList.remove('focus');
   layout();
@@ -774,6 +803,7 @@ function go(d){ const r = focus; if(!r || r.count < 2) return;
 const dlg = $('#dlg'), dv = $('#dv'), au = $('#au');
 let ac, an, buf, speaking = false;
 function play(){
+  stopPreview();
   const r = focus; if(!r) return;
   const it = r.tiles[r.cur]._it;
   if(r.kind === 'video'){
@@ -848,6 +878,22 @@ space.addEventListener('click', e => {
   else if(t._r === focus){ const s = slotNear(focus, t._i); if(s === focus.cur && t._it) play(); else { snapTo(focus, s); panel(); } }
 });
 let wheelT = 0;
+/* hovering the current frame plays a silent preview inside it */
+let pv = null;
+function stopPreview(){ if(pv){ pv.remove(); pv = null; } }
+if(matchMedia('(hover:hover)').matches){
+  space.addEventListener('pointerover', e => {
+    const t = tileOf(e);
+    if(!t || !focus || t._r !== focus || !t.classList.contains('cur') || !t._it || !t._it.media){ if(!t || !t.classList.contains('cur')) stopPreview(); return; }
+    if(pv && pv.parentNode === t.firstChild) return;
+    stopPreview();
+    pv = document.createElement('video'); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.preload = 'auto';
+    pv.src = t._it.media + '#t=' + Math.round(4 + Math.random()*10);
+    pv.addEventListener('playing', () => pv && pv.classList.add('on'), {once:true});
+    t.firstChild.appendChild(pv); pv.play().catch(() => {});
+  });
+  space.addEventListener('pointerleave', stopPreview);
+}
 space.addEventListener('wheel', e => {
   if(!focus) return; e.preventDefault();
   const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, now = performance.now();
@@ -937,16 +983,23 @@ function seedStars(){
   stars = Array.from({length:Math.round(innerWidth*innerHeight/2600)}, () => newStar(.05 + Math.random()*.95));
 }
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { paintDeep(); paintNeb(); seedStars(); seedDust(); }, 120); });
-addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; });
+let lastPointer = -1e9, tiltAt = -1e9;
+addEventListener('pointermove', e => { if(e.pointerType === 'mouse'){ mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; lastPointer = performance.now(); } });
+addEventListener('deviceorientation', e => { if(e.gamma == null) return;
+  mx = Math.max(-.5, Math.min(.5, e.gamma/50)); my = Math.max(-.5, Math.min(.5, (e.beta - 45)/60)); tiltAt = performance.now(); });
+function idleDrift(t){   // no mouse and no tilt: the camera floats by itself, slowly
+  const now = performance.now();
+  if(now - lastPointer > 6000 && now - tiltAt > 1500 && !reduce){ mx = .32*Math.sin(t*.09); my = .2*Math.sin(t*.063 + 1); }
+}
 let warp = 0, lastFocus = null;
 function drawStars(t, dt){
-  sx += (mx - sx)*Math.min(1, dt*3); sy += (my - sy)*Math.min(1, dt*3);
+  idleDrift(t); sx += (mx - sx)*Math.min(1, dt*2.2); sy += (my - sy)*Math.min(1, dt*2.2);
   if(focus !== lastFocus){ warp = focus ? 1 : -1; lastFocus = focus; }   // a short jump when stepping into or out of a ring
   warp *= Math.exp(-dt*2.4);
   const v = reduce ? 0 : .009 + warp*.5, W = cv.width, H = cv.height, f = Math.max(W,H)*.5, streak = Math.abs(v) > .05;
   const br = reduce ? 0 : t;
-  deep.style.transform = `translate3d(${(-sx*18).toFixed(2)}px,${(-sy*18).toFixed(2)}px,0) scale(${(1.012 + .012*Math.sin(br/37)).toFixed(4)})`;
-  neb.style.transform = `translate3d(${(-sx*46).toFixed(2)}px,${(-sy*46).toFixed(2)}px,0) scale(${(1.05 + .045*Math.sin(br/29)).toFixed(4)}) rotate(${(Math.sin(br/53)*1.2).toFixed(3)}deg)`;
+  deep.style.transform = `translate3d(${(-sx*14).toFixed(2)}px,${(-sy*14).toFixed(2)}px,0) scale(${(1.012 + .012*Math.sin(br/37)).toFixed(4)})`;
+  neb.style.transform = `translate3d(${(-sx*30).toFixed(2)}px,${(-sy*30).toFixed(2)}px,0) scale(${(1.05 + .045*Math.sin(br/29)).toFixed(4)}) rotate(${(Math.sin(br/53)*1.2).toFixed(3)}deg)`;
   cx.clearRect(0,0,W,H);
   for(const s of stars){
     s.z -= v*dt;
@@ -1026,7 +1079,11 @@ function drawDust(dt, t){
 const giantEl = $('#giant'), satEl = $('#sat');
 function drawFar(){
   sunEl.style.transform = `translate3d(${(-sx*10).toFixed(1)}px,${(-sy*10).toFixed(1)}px,0)`;
-  giantEl.style.transform = `translate3d(${(-sx*34).toFixed(1)}px,${(-sy*22).toFixed(1)}px,0)`;
+  giantEl.style.transform = `translate3d(${(-sx*70).toFixed(1)}px,${(-sy*44).toFixed(1)}px,0)`;
+  ghost.style.transform = `translate3d(${(-sx*44).toFixed(1)}px,${(ghostY - sy*30).toFixed(1)}px,0)`;
+  /* the camera itself moves: near parts of the rings shift more than far ones */
+  const k = focus ? 3 : 9;
+  space.style.perspectiveOrigin = `${(50 + sx*k).toFixed(2)}% ${(50 + sy*k*.8).toFixed(2)}%`;
   satEl.style.transform = `translate3d(${(-sx*60).toFixed(1)}px,${(-sy*40).toFixed(1)}px,0)`;
 }
 
