@@ -57,17 +57,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tilt,.spin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .tilt{transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
 .tile{position:absolute;cursor:pointer;transition:opacity .5s;
-  background-color:var(--film);
-  /* sprocket holes, top and bottom */
-  background-image:
-    repeating-linear-gradient(90deg,transparent 0 16%,rgba(225,230,240,.3) 16% 34%,transparent 34% 50%),
-    repeating-linear-gradient(90deg,transparent 0 16%,rgba(225,230,240,.3) 16% 34%,transparent 34% 50%);
-  background-size:100% 4.5%,100% 4.5%;background-position:0 3%,0 97%;background-repeat:no-repeat}
+  background-color:#110c09;
+  /* the edges of the celluloid catch the light, which gives the strip its thickness */
+  background-image:linear-gradient(180deg,rgba(255,214,170,.34) 0 1px,rgba(255,200,150,.06) 1px 9%,transparent 9% 91%,rgba(255,200,150,.06) 91% calc(100% - 1px),rgba(255,214,170,.3) calc(100% - 1px));
+  /* sprocket holes punched right through: space shows behind them */
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27 preserveAspectRatio=%27none%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M0 0H100V100H0ZM5 1.2h10v4.4h-10zM5 94.4h10v4.4h-10zM30 1.2h10v4.4h-10zM30 94.4h10v4.4h-10zM55 1.2h10v4.4h-10zM55 94.4h10v4.4h-10zM80 1.2h10v4.4h-10zM80 94.4h10v4.4h-10z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27 preserveAspectRatio=%27none%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M0 0H100V100H0ZM5 1.2h10v4.4h-10zM5 94.4h10v4.4h-10zM30 1.2h10v4.4h-10zM30 94.4h10v4.4h-10zM55 1.2h10v4.4h-10zM55 94.4h10v4.4h-10zM80 1.2h10v4.4h-10zM80 94.4h10v4.4h-10z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* light on the film: a glint slides across each frame as it turns past the light, frames turning away darken */
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 22%,rgba(255,236,208,calc(var(--sh,0)*.42)) 47%,rgba(255,205,150,calc(var(--sh,0)*.16)) 55%,transparent 78%),rgba(1,1,6,var(--dk,0))}
+/* edge numbers, printed between the perforations like real stock */
+.tile>i.en{position:absolute;left:4%;top:6.3%;font:600 3.4px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(255,186,110,.62);font-style:normal;pointer-events:none}
 .tile>b{position:absolute;inset:11% 0;background-size:cover;background-position:center;display:block;
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
 /* the back of the film: see-through, no picture */
-.tile.far{background-color:rgba(16,21,52,.6)}
-.tile.far>b{background-image:linear-gradient(180deg,hsl(var(--h) 45% 52% / .26),hsl(var(--h) 45% 26% / .12)) !important;box-shadow:none}
+.tile.far{background-color:rgba(58,34,16,.42)}
+.tile.far>b{opacity:.2;box-shadow:none}
+.tile.far::after{background:linear-gradient(180deg,rgba(255,160,70,.1),rgba(255,120,40,.05))}
 
 /* states */
 .stage.has-hot .ring:not(.hot) .tile{opacity:.38}
@@ -239,11 +244,11 @@ body.focus .ghost,body.shot .ghost{opacity:0}
 
 
 /* film: each video once, the rest is empty frames */
-.tile.blank{background-color:rgba(5,8,19,.42)}
+.tile.blank{background-color:rgba(42,27,14,.36)}
 .tile.blank>b{background:linear-gradient(180deg,rgba(70,100,170,.06),rgba(20,30,70,.1));box-shadow:inset 0 0 0 1px rgba(120,150,220,.07)}
 .tile.vid:not(.far)>b{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 16px hsl(var(--h) 70% 62% / .4)}
 .ring.on .tile.seg{opacity:1}
-.tile.blank{background-color:rgba(5,8,19,.18)}
+.tile.blank{background-color:rgba(42,27,14,.3)}
 .tile.blank>b{opacity:.4}
 .spin>i.gap{position:absolute;display:block;pointer-events:none;transition:opacity .5s}
 .spin>i.gap,.debris i{background-size:contain;background-repeat:no-repeat;background-position:center}
@@ -646,7 +651,7 @@ function wave(seed, h){
 RINGS.forEach((r, k) => {
   r.N = Math.round(2*Math.PI*r.R / (TW+2));
   r.step = 360 / r.N;
-  r.w = 2*r.R*Math.tan(Math.PI/r.N) - 1.5;
+  r.w = 2*r.R*Math.tan(Math.PI/r.N) + .3;   // frames touch: one continuous strip
   r.A = k*23; r.target = null;
   r.base = (k%2 ? -1 : 1) * (3.2 + k*0.7);
   r.cur = -1;
@@ -655,7 +660,7 @@ RINGS.forEach((r, k) => {
   const spin = document.createElement('div'); spin.className = 'spin';
   r.tiles = [];
   // each film gets one stretch of the strip; its picture runs across the whole stretch
-  const L = Math.max(4, Math.min(8, Math.floor(r.N/r.count) - 1)), pitch = r.w + 1.5, bh = TH*.78;
+  const L = Math.max(4, Math.min(8, Math.floor(r.N/r.count) - 1)), pitch = r.w, bh = TH*.78;
   const owner = new Array(r.N).fill(null), pos = new Array(r.N).fill(0);
   r.slots = r.items.map((it,n) => { const st = Math.round(n*r.N/r.count);
     for(let j=0;j<L;j++){ owner[(st+j)%r.N] = it; pos[(st+j)%r.N] = j; } return (st + (L>>1)) % r.N; });
@@ -670,7 +675,7 @@ RINGS.forEach((r, k) => {
       const f = Math.floor(j*4/L), fs = Math.floor(f*L/4), fe = Math.floor((f+1)*L/4), gw = (fe-fs)*pitch;
       bg = `background-image:url(${it.frames[f]});background-size:${gw.toFixed(1)}px auto;background-position:${(-(j-fs)*pitch).toFixed(1)}px 50%`;
     }
-    t.innerHTML = `<b style="${bg}"></b>`;
+    t.innerHTML = `<b style="${bg}"></b>` + (i % 2 ? '' : `<i class="en" aria-hidden="true">${i % 8 ? '' : '▸ '}${k+1}${String(i).padStart(3,'0')}</i>`);
     t._r = r; t._i = i; t._it = it;
     spin.appendChild(t); r.tiles.push(t);
   }
@@ -1180,7 +1185,11 @@ function frame(now){
     if(!reduce) r.D += r.dbase * (focus ? .6 : 1) * dt;
     r.deb.style.transform = `rotateY(${r.D}deg)`;
     for(let i=0;i<r.N;i++){ const bk = Math.cos((i*r.step + r.A)*0.017453292519943295) < 0, t = r.tiles[i];
-      if(bk !== t._b){ t._b = bk; t.classList.toggle('far', bk); } }
+      if(bk !== t._b){ t._b = bk; t.classList.toggle('far', bk); }
+      if(!bk && !reduce){ let d = ((i*r.step + r.A + 32) % 360 + 540) % 360 - 180;            // the light sits a little off to one side
+        const sh = Math.round(Math.exp(-(d*d)/260)*10)/10, dk = Math.round((1 - Math.cos((i*r.step + r.A)*0.017453292519943295))*4)/10;
+        if(sh !== t._sh){ t._sh = sh; t.style.setProperty('--sh', sh); }
+        if(dk !== t._dk){ t._dk = dk; t.style.setProperty('--dk', dk); } } }
   }
   if(speaking){
     let lvl = .35 + .3*Math.sin(now/90)*Math.sin(now/310);
