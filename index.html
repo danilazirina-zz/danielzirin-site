@@ -19,10 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=stardom@400&f[]=panchang@300,400&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&family=Rubik+Glitch&family=Rubik+Moonrocks&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --ink:#eef1ff; --mute:#8d97bd; --deep:#02030a; --blue:#081640;
@@ -111,7 +108,6 @@ h1.brand{margin:0;font:inherit}
   font-size:12px;color:var(--mute);letter-spacing:.03em;transition:opacity .4s}
 .foot a{color:inherit;text-decoration:none}.foot a:hover{color:var(--ink)}
 body.focus .foot{opacity:0;pointer-events:none}
-.foot .credit{opacity:.7}
 .brand b{display:block;font:400 clamp(21px,2.4vw,32px)/1.05 "Stardom","IBM Plex Sans Hebrew",serif;letter-spacing:.03em}
 .brand span{display:block;margin-top:7px;font-size:13px;color:var(--mute);letter-spacing:.02em}
 .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
@@ -161,11 +157,15 @@ body.focus .brand{opacity:0;pointer-events:none}
 
 /* player */
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto;overflow:visible}
+.dnote{margin:10px auto 0;max-width:92vw;text-align:center;font-size:12px;color:var(--mute)}
 dialog::backdrop{background:rgba(1,2,8,.88);backdrop-filter:blur(10px)}
 dialog video{display:block;height:min(86dvh,960px);max-width:92vw;aspect-ratio:9/16;border-radius:14px;background:#000}
 dialog.wide video{aspect-ratio:16/9;height:auto;width:min(92vw,calc(84dvh*16/9),1280px)}
 dialog .x{position:absolute;top:-6px;inset-inline-end:-52px;width:44px;height:44px;border-radius:50%;
   background:rgba(255,255,255,.14);font-size:20px}
+dialog .cc{top:46px;font:700 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em}
+dialog .cc[aria-pressed=true]{background:#eef1ff;color:#050818}
+dialog .cc[hidden]{display:none}
 
 /* intro */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -179,12 +179,18 @@ dialog .x{position:absolute;top:-6px;inset-inline-end:-52px;width:44px;height:44
   .chips button{padding:10px 14px;border-radius:999px;border:1px solid hsl(var(--h) 50% 66% / .5);
     font:300 11px/1.2 "Panchang","IBM Plex Sans Hebrew",sans-serif;letter-spacing:.04em;background:rgba(4,7,22,.55)}
   dialog .x{inset-inline-end:0;top:-52px}
+  dialog .cc{inset-inline-end:52px;top:-52px}
   .play{min-width:160px}
-  .chips{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 40px)}
+  .chips{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 58px)}
   .foot{font-size:11px}
   .foot .credit{display:block;margin-top:2px}
-  .foot{left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));text-align:center}
+  .foot{left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));text-align:center;padding:0 14px;line-height:1.55}
 }
+body.still .stage,body.still .tilt{transition-duration:.01s}
+body.still .brand,body.still .links,body.still .hint,body.still .label,body.still .chips,body.still .grain,
+body.still .sat .ufo,body.still .sat .beacon,body.still .holo,body.still dialog.about[open]{animation:none}
+.foot .motion{font:inherit;color:inherit;letter-spacing:inherit;padding:0;text-decoration:underline;text-underline-offset:3px}
+.foot .motion:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .stage,.tilt{transition-duration:.01s}
   .brand,.links,.hint,.label,.chips{animation:none}
@@ -483,33 +489,37 @@ dialog.about[open]{animation:board .9s cubic-bezier(.16,1,.3,1)}
   </div>
 </dialog>
 
-<footer class="foot">© 2026 Daniel Tsirin · <a href="https://wa.me/972507730044" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/danilazirina/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@DanielZirinAI" target="_blank" rel="noopener">YouTube</a> · <a href="mailto:daniel.zirin1@gmail.com">Email</a> · <span class="credit">Sky: NASA, ESA, CSA, STScI</span></footer>
+<footer class="foot">© 2027 Daniel Tsirin · <a href="https://wa.me/972507730044" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/danilazirina/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@DanielZirinAI" target="_blank" rel="noopener">YouTube</a> · <a href="mailto:daniel.zirin1@gmail.com">Email</a> · <a href="accessibility.html" lang="he">נגישות</a> · <a href="legal.html">Terms &amp; privacy</a> · <button class="motion" id="motion" type="button" aria-pressed="false">Pause motion</button><span class="credit"> · Sky: NASA, ESA, CSA, STScI</span></footer>
 
 <section class="sr" aria-label="Work list">
-  <h2>Commercials</h2><p>מסטייק, שווארמה על הדרך, קפה ציפורן, GEO, 23:40, הרחוב שהפך לחופה, שמלה מהכוכבים, Ford Bronco, C. Cumbers, Walt &amp; June, BOSE. AI commercials directed and created by Daniel Tsirin.</p>
+  <h2>Commercials</h2><p>מסטייק, שווארמה על הדרך, קפה ציפורן, GEO, 23:40, הרחוב שהפך לחופה, שמלה מהכוכבים, Ford Bronco (spec ad), C. Cumbers (spec ad for Durex), Walt &amp; June, BOSE (spec ad). AI commercials directed and created by Daniel Tsirin.</p>
   <h2>Cinema</h2><p>תשבו עליי, Modell, הטריילר, Snack, Devouring Doo, Christmas Hero, Nose Expedition, Beelzebites. Short films by Daniel Tsirin.</p>
   <h2>Music videos</h2><p>ספיידרבן, אפצ׳י 2.0, Melineta, פילים. Music videos made by Daniel Tsirin.</p>
   <h2>Dubbing</h2><p>תשבו עליי, fully dubbed by Daniel Tsirin.</p>
 </section>
 
 <dialog id="dlg" aria-label="Video player">
-  <video id="dv" controls playsinline></video>
+  <video id="dv" controls playsinline crossorigin="anonymous"></video>
+  <p class="dnote" id="dnote" hidden></p>
   <button class="x" id="dx" aria-label="Close player">✕</button>
+  <button class="x cc" id="dcc" aria-pressed="false" aria-label="Captions" hidden>CC</button>
 </dialog>
 <audio id="au" preload="none"></audio>
 
 <script>
 /* ---------- data (placeholders: swap for Daniel's real pieces) ---------- */
 /* Daniel's own work: one film fills a stretch of the strip with several of its frames */
-const film = (id, title, wide=true, n=4) => ({ title, wide, media:`assets/video/${id}.mp4`, still:`assets/posters/${id}-wide.jpg`,
+const film = (id, title, wide=true, n=4) => ({ id, title, wide, media:`assets/video/${id}.mp4`, still:`assets/posters/${id}-wide.jpg`,
   frames: Array.from({length:n}, (_,i) => `assets/posters/${id}-${i+1}.jpg`) });
+/* an unofficial concept ad for a real brand: says so wherever the piece is shown */
+const spec = (f, brand) => Object.assign(f, { spec: brand });
 
 const RINGS = [
   { id:'commercials', label:'Commercials',     h:205, R:530, a:0,   b:22,  end: 1, kind:'video', unit:'films',
     items: [film('mastik','מסטייק'), film('shawarma','שווארמה על הדרך'), film('cafe','קפה ציפורן'),
             film('geo','GEO',false), film('2340','23:40',false),
-            film('anat-chuppah','הרחוב שהפך לחופה',false), film('anat-dress','שמלה מהכוכבים',false), film('bronco','Ford Bronco'),
-            film('cumbers','C. Cumbers',false), film('safari','Walt & June',false), film('bose','BOSE',false)] },
+            film('anat-chuppah','הרחוב שהפך לחופה',false), film('anat-dress','שמלה מהכוכבים',false), spec(film('bronco','Ford Bronco'),'Ford'),
+            spec(film('cumbers','C. Cumbers',false),'Durex'), film('safari','Walt & June',false), spec(film('bose','BOSE',false),'Bose')] },
   { id:'cinema',      label:'Cinema',          h:218, R:470, a:45,  b:-22, end:-1, kind:'video', unit:'films',
     items: [film('chairs','תשבו עליי'), film('modell','Modell'), film('trailer','הטריילר'), film('snack','Snack'),
              film('doo','Devouring Doo',false), film('hero','Christmas Hero',false), film('nose','Nose Expedition',false), film('beelzebites','Beelzebites',false)] },
@@ -644,7 +654,9 @@ function bit(R, sz, ice, place){
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), space = $('#space'), planet = $('#planet');
 const P = 1600, TW = 64, TH = 86, FOCUS_TILT = -7;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{ const m = localStorage.getItem('motion'); if(m) reduce = m === 'off'; }catch(e){}
+const he = s => /[\u0590-\u05FF]/.test(s) ? 'he' : 'en';
 
 function wave(seed, h){
   let s = seed, bars = '';
@@ -715,13 +727,13 @@ RINGS.forEach((r, k) => {
 
   // label + leader line (desktop), chip (phone)
   const lb = document.createElement('button'); lb.className = 'label'; lb.style.setProperty('--h', r.h);
-  lb.innerHTML = `<small>0${k+1} · ${r.count} ${r.count === 1 ? r.unit.replace(/s$/,'') : r.unit}</small><b>${r.label}</b>`;
+  lb.innerHTML = `<small>0${k+1} · ${r.count} ${r.count === 1 ? r.unit.replace(/s$/,'') : r.unit}</small><b lang="${he(r.label)}">${r.label}</b>`;
   lb.onclick = () => enter(r); lb.onmouseenter = () => hot(r); lb.onmouseleave = () => hot(null);
   lb.onfocus = () => hot(r); lb.onblur = () => hot(null);
   $('#labels').appendChild(lb); r.lb = lb;
   const g = document.createElementNS('http://www.w3.org/2000/svg','g'); g.style.setProperty('--h', r.h);
   g.innerHTML = '<line/><circle r="3.5"/>'; $('#lines').appendChild(g); r.g = g;
-  const ch = document.createElement('button'); ch.textContent = r.label; ch.style.setProperty('--h', r.h);
+  const ch = document.createElement('button'); ch.textContent = r.label; ch.lang = he(r.label); ch.style.setProperty('--h', r.h);
   ch.onclick = () => enter(r); $('#chips').appendChild(ch);
 });
 
@@ -792,7 +804,7 @@ function nearest(r){ return slotNear(r, mod(Math.round(-(r.target ?? r.A)/r.step
 
 function enter(r, i){
   hot(null); stopAudio();
-  focus = r; document.body.classList.add('focus'); stage.classList.add('focus');
+  focus = r; document.body.classList.add('focus'); stage.classList.add('focus'); syncInert();
   document.body.style.setProperty('--h', r.h);
   snapTo(r, slotNear(r, i ?? mod(Math.round(-r.A/r.step), r.N)));
   r.cur = -1; layout(); panel();
@@ -802,7 +814,7 @@ function leave(){
   if(!focus) return;
   stopAudio(); stopPreview(); focus.tiles.forEach(t => t.classList.remove('cur'));
   focus.target = null; focus = null;
-  document.body.classList.remove('focus'); stage.classList.remove('focus');
+  document.body.classList.remove('focus'); stage.classList.remove('focus'); syncInert();
   layout();
 }
 function panel(){
@@ -811,9 +823,9 @@ function panel(){
   r.tiles.forEach((t, n) => { t.classList.toggle('cur', n === i); t.classList.toggle('seg', !!t._it && t._it === r.tiles[i]._it); });
   r.cur = i;
   const it = r.tiles[i]._it, n = it.n;
-  $('#pCat').textContent = r.label;
-  $('#pTitle').textContent = it.title;
-  $('#pNote').textContent = r.sample ? `Placeholder. Your ${r.label.toLowerCase()} work goes on this ring.` : '';
+  $('#pCat').textContent = r.label; $('#pCat').lang = he(r.label);
+  $('#pTitle').textContent = it.title; $('#pTitle').lang = he(it.title);
+  $('#pNote').textContent = it.spec ? `Spec ad: an independent concept, not made for or endorsed by ${it.spec}.` : r.sample ? `Placeholder. Your ${r.label.toLowerCase()} work goes on this ring.` : '';
   $('#pCount').textContent = String(n+1).padStart(2,'0') + ' / ' + String(r.count).padStart(2,'0');
   $('#play').textContent = r.kind === 'audio' ? 'Hear this voice' : 'Play with sound';
   stopAudio();
@@ -823,13 +835,31 @@ function go(d){ const r = focus; if(!r || r.count < 2) return;
 
 /* ---------- playing ---------- */
 const dlg = $('#dlg'), dv = $('#dv'), au = $('#au');
+/* caption tracks (assets/captions/{id}.vtt) and their language */
+/* captions stay on (or off) from one video to the next */
+let ccOn = false; try{ ccOn = localStorage.getItem('cc') === 'on'; }catch(e){}
+function setCC(on){ ccOn = on; try{ localStorage.setItem('cc', on ? 'on' : 'off'); }catch(e){}
+  $('#dcc').setAttribute('aria-pressed', String(on));
+  [...dv.textTracks].forEach(t => { if(t.mode !== 'disabled') t.mode = on ? 'showing' : 'hidden'; }); }
+$('#dcc').onclick = () => setCC(!ccOn);
+dv.textTracks.addEventListener('change', () => { const on = [...dv.textTracks].some(t => t.mode === 'showing');
+  if(on !== ccOn && dv.textTracks.length){ ccOn = on; $('#dcc').setAttribute('aria-pressed', String(on)); try{ localStorage.setItem('cc', on ? 'on' : 'off'); }catch(e){} } });
+const CC = {"2340":"he","anat-chuppah":"en","anat-dress":"en","apchi":"he","beelzebites":"en","bose":"en","bronco":"en","cafe":"he","chairs":"he","cumbers":"en","doo":"en","elephants":"en","geo":"he","hero":"en","mastik":"he","melineta":"en","modell":"en","nose":"en","safari":"en","shawarma":"he","snack":"en","spiderben":"he","trailer":"he"};
 let ac, an, buf, speaking = false;
 function play(){
   stopPreview();
   const r = focus; if(!r) return;
   const it = r.tiles[r.cur]._it;
   if(r.kind === 'video'){
-    dlg.classList.toggle('wide', !!it.wide); dv.src = it.media; dv.poster = it.still || it.poster; dlg.showModal(); dv.play().catch(()=>{});
+    dlg.classList.toggle('wide', !!it.wide); dv.src = it.media; dv.poster = it.still || it.poster;
+    dv.querySelectorAll('track').forEach(t => { t.track.mode = 'disabled'; t.remove(); });
+    const cl = CC[it.id];
+    if(cl){ const tr = document.createElement('track'); tr.kind = 'captions'; tr.srclang = cl;
+      tr.label = cl === 'he' ? 'עברית' : 'English'; tr.src = `assets/captions/${it.id}.vtt`; dv.appendChild(tr);
+      tr.track.mode = ccOn ? 'showing' : 'hidden'; }
+    $('#dcc').hidden = !cl; $('#dcc').setAttribute('aria-pressed', String(!!cl && ccOn));
+    const dn = $('#dnote'); dn.textContent = it.spec ? `Spec ad: an independent concept, not made for or endorsed by ${it.spec}.` : ''; dn.hidden = !it.spec;
+    dlg.showModal(); dv.play().catch(()=>{});
     history.pushState('player', '');
   } else {
     if(speaking){ stopAudio(); return; }
@@ -1261,6 +1291,21 @@ function frame(now){
 if(matchMedia('(hover:none)').matches) $('#hint').textContent = 'Tap a ring to step inside.';
 if(/[?&]shot\b/.test(location.search)) document.body.classList.add('shot');   // clean frame for the share image
 paintDeep(); paintNeb(); seedStars(); seedDust(); layout(); requestAnimationFrame(frame);
+/* hidden controls stay out of the Tab order and screen readers */
+function syncInert(){ const f = !!focus;
+  ['#panel','#back'].forEach(q => $(q).inert = !f);
+  ['#labels','#chips','#sat','.foot'].forEach(q => $(q).inert = f); }
+syncInert();
+/* pause motion (WCAG 2.2.2): stops rings, stars, dust, CSS loops and the planet video */
+const mBtn = $('#motion'), coreV = planet.querySelector('video');
+function setMotion(still, save){
+  reduce = still; document.body.classList.toggle('still', still);
+  mBtn.setAttribute('aria-pressed', String(still)); mBtn.textContent = still ? 'Play motion' : 'Pause motion';
+  if(still) coreV.pause(); else coreV.play().catch(()=>{});
+  if(save) try{ localStorage.setItem('motion', still ? 'off' : 'on'); }catch(e){}
+}
+mBtn.onclick = () => setMotion(!reduce, true);
+setMotion(reduce, false);
 window.__planet = { RINGS, enter, leave, go, play, get focus(){ return focus; } };
 </script>
 </body>

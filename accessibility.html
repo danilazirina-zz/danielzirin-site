@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצהרת נגישות · Daniel Tsirin</title>
+<meta name="description" content="הצהרת הנגישות של האתר danielzirin.com: מה הונגש, מגבלות ידועות ופרטי רכז הנגישות.">
+<meta name="theme-color" content="#02030a">
+<link rel="canonical" href="https://danielzirin.com/accessibility.html">
+<style>
+:root{--ink:#eef1ff;--mute:#aeb6d6;--bg:#03050f;--line:rgba(255,255,255,.16);--acc:#ffd08a}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:17px/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;padding:clamp(20px,5vw,56px) clamp(18px,5vw,40px) 64px}
+main{max-width:760px;margin:0 auto}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;color:#000;padding:8px 14px;border-radius:6px;z-index:9}
+.skip:focus{top:12px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;margin-bottom:28px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0 0 6px}
+h2{font-size:22px;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+p,li{color:var(--ink)}
+.meta{color:var(--mute);margin:0 0 20px}
+ul{padding-inline-start:22px}
+li{margin:4px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:rgba(255,255,255,.03)}
+.card p{margin:4px 0}
+kbd{font:14px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 6px;background:rgba(255,255,255,.06)}
+[lang=en]{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">דלג לתוכן</a>
+<main id="content">
+  <nav class="top" aria-label="ניווט">
+    <a href="/">→ חזרה לאתר</a>
+    <a href="legal.html">תנאי שימוש ופרטיות</a>
+  </nav>
+
+  <h1>הצהרת נגישות</h1>
+  <p class="meta">עודכנה לאחרונה: 1 בינואר 2027</p>
+
+  <p>אני, דניאל צירין, רוצה שכל אחד ואחת יוכלו לצפות בעבודות שלי וליצור איתי קשר, כולל אנשים עם מוגבלות. אני פועל להנגיש את האתר לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג־2013, ולפי התקן הישראלי ת"י 5568 (המבוסס על הנחיות WCAG 2.0) ברמה AA.</p>
+
+  <h2>רמת הנגישות</h2>
+  <p>האתר <b>עומד בחלק מדרישות התקן</b>. עבודת ההנגשה נמשכת, וחלקים שעדיין אינם נגישים מפורטים בהמשך.</p>
+
+  <h2>מה הונגש באתר</h2>
+  <ul>
+    <li><b>ניווט במקלדת:</b> אפשר לעבור בין כל הכפתורים והקישורים עם <kbd>Tab</kbd>, לפתוח עם <kbd>Enter</kbd>, לדפדף בין עבודות עם החיצים <kbd>←</kbd> <kbd>→</kbd>, ולצאת עם <kbd>Esc</kbd>. מיקוד המקלדת מסומן במסגרת לבנה.</li>
+    <li><b>קוראי מסך:</b> לכפתורים ולאזורים יש תוויות טקסט, הקישוט הגרפי מוסתר מקוראי מסך, ויש רשימה טקסטואלית של כל העבודות לפי קטגוריה.</li>
+    <li><b>עצירת תנועה:</b> כפתור "Pause motion" בתחתית הדף עוצר את סיבוב הטבעות, את הכוכבים הנעים ואת הסרטון שבמרכז הכוכב. הבחירה נשמרת לביקור הבא.</li>
+    <li><b>העדפת הפחתת תנועה:</b> אם במכשיר מוגדר "הפחת תנועה", האתר מתחיל במצב שקט ובלי אנימציות מעבר.</li>
+    <li><b>סרטונים:</b> הסרטון שבמרכז הכוכב שקט ואפשר לעצור אותו. סרטונים עם סאונד מתנגנים רק בלחיצה, בנגן עם פקדים מלאים (הפעלה, עצירה, עוצמה ומסך מלא).</li>
+    <li><b>כתוביות:</b> לכל הסרטונים עם סאונד יש כתוביות בשפת הסרטון (עברית או אנגלית), כולל מילות השירים בקליפים. מפעילים אותן בכפתור הכתוביות (CC) בנגן. בסרטונים בלי דיבור מופיע ציון שיש בהם מוזיקה וסאונד בלבד.</li>
+    <li><b>שפה וכיוון:</b> שפת הדפים וכיוון הטקסט (עברית מימין לשמאל, אנגלית משמאל לימין) מוגדרים בקוד.</li>
+    <li><b>ניגודיות ותצוגה:</b> טקסט בהיר על רקע כהה בניגודיות גבוהה, והאתר מותאם לטלפונים ולמסכים קטנים.</li>
+  </ul>
+
+  <h2>מגבלות ידועות</h2>
+  <ul>
+    <li>הכתוביות הופקו בתמלול אוטומטי ונבדקו ותוקנו ידנית, אבל ייתכנו בהן טעויות קטנות, במיוחד במילות שירים. אם מצאתם טעות, אשמח לשמוע.</li>
+    <li>לסרטונים עדיין אין תיאור קולי (Audio description) של מה שקורה על המסך. אשמח לשלוח תיאור כתוב של כל סרטון לפי בקשה.</li>
+    <li>העמוד הראשי בנוי כחלל תלת־ממדי מונפש. מי שמתקשה בו יכול לעצור את התנועה, להשתמש ברשימת העבודות הטקסטואלית, או לפנות אליי ולקבל את העבודות בקישורים ישירים.</li>
+    <li>קישורים לאתרים חיצוניים (YouTube, Instagram, WhatsApp) מובילים לשירותים של צד שלישי, והנגישות שלהם באחריות מפעיליהם.</li>
+  </ul>
+
+  <h2>נתקלתם בבעיה? דברו איתי</h2>
+  <p>אם משהו באתר לא נגיש לכם, או שאתם צריכים תוכן בפורמט אחר, אשמח לעזור ולתקן. אני משתדל לענות תוך 5 ימי עסקים.</p>
+  <div class="card">
+    <p><b>רכז הנגישות:</b> דניאל צירין</p>
+    <p><b>מייל:</b> <a href="mailto:daniel.zirin1@gmail.com">daniel.zirin1@gmail.com</a></p>
+    <p><b>טלפון ו־WhatsApp:</b> <a href="tel:+972507730044" dir="ltr">050-773-0044</a> · <a href="https://wa.me/972507730044" target="_blank" rel="noopener">שליחת הודעה</a></p>
+  </div>
+  <p>כדי שאוכל לעזור מהר, כדאי לציין באיזה עמוד או סרטון נתקלתם בבעיה, מה ניסיתם לעשות, ובאיזה דפדפן, מכשיר או טכנולוגיה מסייעת השתמשתם.</p>
+
+  <section lang="en" aria-labelledby="en-h">
+    <h2 id="en-h">Accessibility statement (English)</h2>
+    <p>I aim to make this site usable by everyone, following the Israeli accessibility regulations (2013) and Israeli Standard 5568 (WCAG 2.0, level AA). The site currently <b>partly conforms</b>.</p>
+    <p>What works: full keyboard navigation (Tab, Enter, arrow keys, Esc) with a visible focus ring, labels for screen readers, a text list of all works, a <b>Pause motion</b> button that stops all animation and the looping planet video, respect for your device's reduce-motion setting, click-to-play video with full player controls, and captions (CC button in the player) on every video with sound, in the video's own language, including song lyrics.</p>
+    <p>Known gaps: captions were auto-transcribed and then corrected by hand, so small errors are possible, especially in lyrics. Videos do not have audio description yet; I'll gladly send a written description of any video on request.</p>
+    <p>Contact: Daniel Tsirin, <a href="mailto:daniel.zirin1@gmail.com">daniel.zirin1@gmail.com</a>, <a href="tel:+972507730044">+972 50-773-0044</a>. Last updated 1 January 2027.</p>
+  </section>
+</main>
+</body>
+</html>
